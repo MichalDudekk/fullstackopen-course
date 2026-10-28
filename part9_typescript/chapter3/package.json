@@ -5,13 +5,20 @@
     "type": "module",
     "scripts": {
         "tsc": "tsc",
-        "multiply": "tsc && node multiplier.ts"
+        "multiply": "tsc && node multiplier.ts",
+        "start": "node index.ts",
+        "dev": "concurrently -n tsc,node \"tsc --watch --preserveWatchOutput\" \"node --watch --watch-preserve-output index.ts\""
     },
     "author": "",
     "license": "ISC",
     "description": "",
     "devDependencies": {
+        "@types/express": "^5.0.6",
         "@types/node": "^26.6.0",
         "typescript": "^7.0.2"
+    },
+    "dependencies": {
+        "concurrently": "^10.0.6",
+        "express": "^5.3.0"
     }
 }
