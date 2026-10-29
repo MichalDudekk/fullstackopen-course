@@ -1,4 +1,4 @@
-type BmiResult =
+export type BmiResult =
     | 'Underweight (Severe thinness)'
     | 'Underweight (Moderate thinness)'
     | 'Underweight (Mild thinness)'
@@ -34,13 +34,15 @@ export const calculateBmi = (heightCm: number, weightKg: number): BmiResult => {
     throw new Error('Could not calculate bmi');
 };
 
-try {
-    const { heightCm, weightKg } = parseInput(process.argv);
-    console.log(calculateBmi(heightCm, weightKg));
-} catch (e: unknown) {
-    if (e instanceof Error) {
-        console.log(`Error: ${e.message}`);
-    } else {
-        console.log('Something bad happened');
+if (process.argv[1] === import.meta.filename) {
+    try {
+        const { heightCm, weightKg } = parseInput(process.argv);
+        console.log(calculateBmi(heightCm, weightKg));
+    } catch (e: unknown) {
+        if (e instanceof Error) {
+            console.log(`Error: ${e.message}`);
+        } else {
+            console.log('Something bad happened');
+        }
     }
 }
