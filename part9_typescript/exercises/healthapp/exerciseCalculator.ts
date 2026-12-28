@@ -1,4 +1,4 @@
-interface Result {
+export interface Result {
     periodLength: number;
     trainingDays: number;
     success: boolean;
@@ -8,7 +8,7 @@ interface Result {
     average: number;
 }
 
-const calculateExercises = (
+export const calculateExercises = (
     exerciseHours: number[],
     target: number,
 ): Result => {
@@ -28,26 +28,28 @@ const calculateExercises = (
                 ? 'perfect!'
                 : rating === 2
                   ? 'not too bad but could be better'
-                  : 'disappointing',
+                  : 'bad',
         target: target,
         average: average,
     };
 };
 
-const parseInput = (
-    args: string[],
-): { exerciseHours: number[]; target: number } => {
-    if (args.length < 4) throw new Error('not enough arguments');
+export type CalculateExercisesArgs = Parameters<typeof calculateExercises>;
 
-    const validArguments = args.slice(2).map((n) => Number(n));
-    if (validArguments.some((n) => isNaN(n)))
-        throw new Error('arguments must be numbers');
+// const parseInput = (
+//     args: string[],
+// ): { exerciseHours: number[]; target: number } => {
+//     if (args.length < 4) throw new Error('not enough arguments');
 
-    return {
-        exerciseHours: validArguments.slice(1),
-        target: validArguments[0],
-    };
-};
+//     const validArguments = args.slice(2).map((n) => Number(n));
+//     if (validArguments.some((n) => isNaN(n)))
+//         throw new Error('arguments must be numbers');
 
-const { exerciseHours, target } = parseInput(process.argv);
-console.log(calculateExercises(exerciseHours, target));
+//     return {
+//         exerciseHours: validArguments.slice(1),
+//         target: validArguments[0],
+//     };
+// };
+
+// const { exerciseHours, target } = parseInput(process.argv);
+// console.log(calculateExercises(exerciseHours, target));

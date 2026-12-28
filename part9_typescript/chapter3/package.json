@@ -6,16 +6,22 @@
     "scripts": {
         "tsc": "tsc",
         "multiply": "tsc && node multiplier.ts",
+        "calculate": "tsc && node calculator.ts",
         "start": "node index.ts",
-        "dev": "concurrently -n tsc,node \"tsc --watch --preserveWatchOutput\" \"node --watch --watch-preserve-output index.ts\""
+        "dev": "concurrently -n tsc,node \"tsc --watch --preserveWatchOutput\" \"node --watch --watch-preserve-output index.ts\"",
+        "lint": "eslint ."
     },
     "author": "",
     "license": "ISC",
     "description": "",
     "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@stylistic/eslint-plugin": "^6.1.1",
         "@types/express": "^5.0.6",
         "@types/node": "^26.6.0",
-        "typescript": "^7.0.2"
+        "eslint": "^10.17.0",
+        "typescript": "~6.0",
+        "typescript-eslint": "^8.77.0"
     },
     "dependencies": {
         "concurrently": "^10.0.6",

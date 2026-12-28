@@ -12,13 +12,18 @@
         "test": "vitest run",
         "start": "node index.ts",
         "dev": "concurrently -n tsc,node \"tsc --watch --preserveWatchOutput\" \"node --watch --watch-preserve-output index.ts\"",
-        "test:watch": "vitest"
+        "test:watch": "vitest",
+        "lint": "eslint ."
     },
     "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@stylistic/eslint-plugin": "^6.1.1",
         "@types/express": "^5.0.6",
         "@types/node": "^26.6.5",
         "concurrently": "^10.0.6",
-        "typescript": "^7.0.2",
+        "eslint": "^10.17.0",
+        "typescript": "~6.0",
+        "typescript-eslint": "^8.77.0",
         "vitest": "^5.0.5"
     },
     "dependencies": {
